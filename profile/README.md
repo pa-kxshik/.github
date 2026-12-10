@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="banner.jpg" alt="pa-kxshik: Paranoid Android for the Xiaomi 11T Pro (vili)" width="100%">
+  <img src="banner.jpg" alt="Paranoid Android Calcite 17" width="100%">
 </p>
 
 <p align="center">
