@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<!-- Source for profile/banner.png. Render: ./render.sh (Firefox headless, 2560x1280). -->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+@font-face { font-family: Inter; src: url(fonts/Inter.ttf); font-weight: 100 900; }
+html, body { margin: 0; padding: 0; background: #08070d; overflow: hidden; }
+svg { display: block; }
+.mono { font-family: Inter; font-weight: 500; letter-spacing: 3px; }
+.big { font-family: Inter; font-weight: 900; font-size: 250px; letter-spacing: -8px; }
+</style>
+</head>
+<body>
+<svg width="2560" height="1280" viewBox="0 0 1280 640" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <radialGradient id="glowV" cx="0.64" cy="0.48" r="0.55">
+    <stop offset="0" stop-color="#5b45d6" stop-opacity="0.55"/>
+    <stop offset="0.45" stop-color="#2a1d6b" stop-opacity="0.25"/>
+    <stop offset="1" stop-color="#08070d" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="glowA" cx="0.9" cy="0.95" r="0.45">
+    <stop offset="0" stop-color="#ff9e5e" stop-opacity="0.22"/>
+    <stop offset="1" stop-color="#08070d" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="glowC" cx="0.08" cy="0.05" r="0.4">
+    <stop offset="0" stop-color="#46c8ff" stop-opacity="0.13"/>
+    <stop offset="1" stop-color="#08070d" stop-opacity="0"/>
+  </radialGradient>
+
+  <!-- crystal facets -->
+  <linearGradient id="fTop" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#ffffff"/>
+    <stop offset="0.55" stop-color="#d9d0ff"/>
+    <stop offset="1" stop-color="#9f8cff"/>
+  </linearGradient>
+  <linearGradient id="fLeft" x1="0" y1="0" x2="0.4" y2="1">
+    <stop offset="0" stop-color="#8f7bff"/>
+    <stop offset="0.6" stop-color="#4a36b8"/>
+    <stop offset="1" stop-color="#1d1650"/>
+  </linearGradient>
+  <linearGradient id="fRight" x1="1" y1="0" x2="0.2" y2="1">
+    <stop offset="0" stop-color="#ffd58a"/>
+    <stop offset="0.5" stop-color="#ff8fb3"/>
+    <stop offset="1" stop-color="#6a3cc9"/>
+  </linearGradient>
+  <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#ffffff" stop-opacity="0.95"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0.15"/>
+  </linearGradient>
+  <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+    <stop offset="0.5" stop-color="#fff" stop-opacity="0.55"/>
+    <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="fadeR" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#fff" stop-opacity="1"/>
+    <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+  </linearGradient>
+
+  <!-- the crystal outline, reused as a clip so text "refracts" inside it -->
+  <clipPath id="crystalClip">
+    <polygon points="830,92 1000,190 1000,400 830,560 660,400 660,190"/>
+  </clipPath>
+
+  <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse">
+    <circle cx="1.5" cy="1.5" r="0.9" fill="#ffffff" fill-opacity="0.09"/>
+  </pattern>
+  <radialGradient id="dotMask" cx="0.62" cy="0.5" r="0.5">
+    <stop offset="0" stop-color="#fff" stop-opacity="1"/>
+    <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+  </radialGradient>
+  <mask id="dm"><rect width="1280" height="640" fill="url(#dotMask)"/></mask>
+
+  <filter id="grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/>
+    <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.09 0"/>
+  </filter>
+  <filter id="blur30"><feGaussianBlur stdDeviation="30"/></filter>
+  <filter id="blur6"><feGaussianBlur stdDeviation="6"/></filter>
+
+  <path id="orbit" d="M 830 326 m -300 0 a 300 92 0 1 0 600 0 a 300 92 0 1 0 -600 0"/>
+
+  <clipPath id="frontHalf"><rect x="0" y="326" width="1280" height="320"/></clipPath>
+  <text id="orbitText" class="mono" font-size="11" fill="#ffffff" fill-opacity="0.9" letter-spacing="4">
+    <textPath href="#orbit" startOffset="1%">PARANOID ANDROID  ✦  CALCITE 17  ✦  XIAOMI 11T PRO  ✦  VILI  ✦  SM8350  ✦  KERNEL 5.4  ✦  UNIFIED TREES  ✦  PARANOID ANDROID  ✦  CALCITE 17  ✦</textPath>
+  </text>
+  <symbol id="spark" viewBox="-10 -10 20 20">
+    <path d="M0 -10 C1 -2 2 -1 10 0 C2 1 1 2 0 10 C-1 2 -2 1 -10 0 C-2 -1 -1 -2 0 -10Z" fill="#fff"/>
+  </symbol>
+</defs>
+
+<!-- backdrop -->
+<rect width="1280" height="640" fill="#08070d"/>
+<rect width="1280" height="640" fill="url(#glowV)"/>
+<rect width="1280" height="640" fill="url(#glowA)"/>
+<rect width="1280" height="640" fill="url(#glowC)"/>
+<rect width="1280" height="640" fill="url(#dots)" mask="url(#dm)"/>
+
+<!-- giant background word -->
+<text class="big" x="640" y="600" text-anchor="middle" fill="#ffffff" fill-opacity="0.035"
+      stroke="#ffffff" stroke-opacity="0.09" stroke-width="1.2">CALCITE</text>
+
+<!-- orbit: back half (behind crystal) -->
+<g opacity="0.55">
+  <ellipse cx="830" cy="326" rx="300" ry="92" fill="none" stroke="#a58bff" stroke-opacity="0.35" stroke-width="1"/>
+  <use href="#orbitText" opacity="0.45"/>
+</g>
+
+<!-- crystal glow -->
+<polygon points="830,92 1000,190 1000,400 830,560 660,400 660,190" fill="#7d63ff" opacity="0.55" filter="url(#blur30)"/>
+
+<!-- crystal body: a calcite rhombohedron, three visible faces -->
+<g>
+  <polygon points="830,92 1000,190 830,288 660,190" fill="url(#fTop)"/>
+  <polygon points="660,190 830,288 830,560 660,400" fill="url(#fLeft)"/>
+  <polygon points="830,288 1000,190 1000,400 830,560" fill="url(#fRight)"/>
+</g>
+
+<!-- double refraction: the word behind shows up twice inside the crystal -->
+<g clip-path="url(#crystalClip)" style="mix-blend-mode: screen">
+  <text class="big" x="640" y="600" text-anchor="middle" fill="#7fe3ff" fill-opacity="0.3">CALCITE</text>
+  <text class="big" x="656" y="586" text-anchor="middle" fill="#ffb0d0" fill-opacity="0.3">CALCITE</text>
+</g>
+
+<!-- facet detail -->
+<g fill="none" stroke-linejoin="round">
+  <polygon points="830,92 1000,190 1000,400 830,560 660,400 660,190" stroke="url(#edge)" stroke-width="1.6"/>
+  <polyline points="660,190 830,288 1000,190" stroke="#ffffff" stroke-opacity="0.9" stroke-width="1.4"/>
+  <line x1="830" y1="288" x2="830" y2="560" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1.2"/>
+  <!-- cleavage lines -->
+  <line x1="700" y1="224" x2="700" y2="438" stroke="#fff" stroke-opacity="0.12"/>
+  <line x1="745" y1="250" x2="745" y2="478" stroke="#fff" stroke-opacity="0.08"/>
+  <line x1="915" y1="240" x2="915" y2="478" stroke="#fff" stroke-opacity="0.14"/>
+  <line x1="960" y1="214" x2="960" y2="436" stroke="#fff" stroke-opacity="0.1"/>
+  <line x1="745" y1="141" x2="915" y2="239" stroke="#fff" stroke-opacity="0.35"/>
+</g>
+<polygon points="830,98 870,121 742,195 702,172" fill="url(#sheen)" opacity="0.5"/>
+
+<!-- shards -->
+<g>
+  <polygon points="1098,128 1130,147 1130,188 1098,204 1066,188 1066,147" fill="url(#fRight)" opacity="0.85"/>
+  <polyline points="1066,147 1098,166 1130,147" fill="none" stroke="#fff" stroke-opacity="0.7"/>
+  <line x1="1098" y1="166" x2="1098" y2="204" stroke="#fff" stroke-opacity="0.5"/>
+  <polygon points="574,452 594,464 594,489 574,500 554,489 554,464" fill="url(#fLeft)" opacity="0.9"/>
+  <polyline points="554,464 574,476 594,464" fill="none" stroke="#fff" stroke-opacity="0.6"/>
+  <polygon points="1032,512 1044,519 1044,534 1032,541 1020,534 1020,519" fill="url(#fTop)" opacity="0.75"/>
+</g>
+
+<!-- orbit: front half with running text -->
+<g>
+  <path d="M 530 326 a 300 92 0 0 0 600 0" fill="none" stroke="#ffd58a" stroke-opacity="0.55" stroke-width="1.2"/>
+  <use href="#orbitText" clip-path="url(#frontHalf)"/>
+</g>
+
+<!-- sparkles -->
+<g fill="#fff">
+  <use href="#spark" x="1008" y="78" width="16" height="16" opacity="0.9"/>
+  <use href="#spark" x="610" y="128" width="10" height="10" opacity="0.6"/>
+  <use href="#spark" x="1150" y="402" width="12" height="12" opacity="0.7"/>
+  <use href="#spark" x="694" y="566" width="9" height="9" opacity="0.5"/>
+  <use href="#spark" x="476" y="96" width="7" height="7" opacity="0.4"/>
+  <use href="#spark" x="1212" y="250" width="6" height="6" opacity="0.5"/>
+</g>
+
+<!-- left column -->
+<g>
+  <rect x="64" y="186" width="6" height="6" fill="#ffcf6e" transform="rotate(45 67 189)"/>
+  <text class="mono" x="82" y="193" font-size="12" fill="#ffcf6e">UNOFFICIAL  ·  AOSPA  ·  CALCITE</text>
+
+  <text x="61" y="282" font-family="Inter" font-weight="700" font-size="84" fill="#ffffff" letter-spacing="-3">pa-kxshik</text>
+  <rect x="64" y="304" width="230" height="3" fill="url(#fadeR)" opacity="0.6"/>
+
+  <text x="64" y="346" font-family="Inter" font-weight="400" font-size="23" fill="#d8d3f0">Paranoid Android for the</text>
+  <text x="64" y="376" font-family="Inter" font-weight="700" font-size="23" fill="#ffffff">Xiaomi 11T Pro <tspan font-weight="400" fill="#a99fd6">(vili)</tspan></text>
+
+  <!-- chips -->
+  <g font-family="Inter" font-weight="600" font-size="12" letter-spacing="1.5">
+    <g transform="translate(64 410)">
+      <rect width="94" height="30" rx="15" fill="#ffffff" fill-opacity="0.06" stroke="#a58bff" stroke-opacity="0.6"/>
+      <text x="47" y="19.5" text-anchor="middle" fill="#e6e0ff">SM8350</text>
+    </g>
+    <g transform="translate(168 410)">
+      <rect width="118" height="30" rx="15" fill="#ffffff" fill-opacity="0.06" stroke="#a58bff" stroke-opacity="0.6"/>
+      <text x="59" y="19.5" text-anchor="middle" fill="#e6e0ff">ANDROID 17</text>
+    </g>
+    <g transform="translate(296 410)">
+      <rect width="112" height="30" rx="15" fill="#ffcf6e" fill-opacity="0.12" stroke="#ffcf6e" stroke-opacity="0.75"/>
+      <text x="56" y="19.5" text-anchor="middle" fill="#ffe2a6">LINUX 5.4</text>
+    </g>
+  </g>
+</g>
+
+<!-- corners -->
+<g class="mono" font-size="11" fill="#ffffff">
+  <text x="64" y="58" fill-opacity="0.9">GET CALCITE</text>
+  <text x="1216" y="58" text-anchor="end" fill-opacity="0.9">DEVICE · KERNEL · VENDOR</text>
+  <text x="64" y="598" fill-opacity="0.55">#StayParanoid</text>
+  <text x="1216" y="598" text-anchor="end" fill-opacity="0.55">“A different perspective, refracted.”</text>
+</g>
+<g stroke="#ffffff" stroke-opacity="0.35" fill="none" stroke-width="1">
+  <path d="M36 50 V36 H50"/><path d="M1230 36 H1244 V50"/>
+  <path d="M36 590 V604 H50"/><path d="M1230 604 H1244 V590"/>
+</g>
+
+<!-- film grain on top -->
+<rect width="1280" height="640" filter="url(#grain)" opacity="0.9"/>
+</svg>
+</body>
+</html>
